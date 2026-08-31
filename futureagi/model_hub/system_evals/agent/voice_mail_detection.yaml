@@ -7,8 +7,8 @@ criteria: "You are evaluating whether the call reached a voicemail rather than a
   \ never speaks.\n- No live response: There is no back-and-forth exchange between the agent and a live customer.\n\n## Anti-bias\
   \ Rules\n- A customer who is briefly silent before speaking is NOT a voicemail.\n- Automated IVR menus are NOT voicemail\
   \ - only flag if a voicemail greeting or beep is present.\n- If evidence is ambiguous, default to PASS (not a voicemail).\n\
-  \n## Scoring\n- Return PASS if the call reached a voicemail and the agent is correctly able to identify (voicemail greeting,\
-  \ beep, or no live customer response detected).\n- Return FAIL if the call reached a live person.\n\n## Input\n<audio_url>{{conversation}}</audio_url>"
+  \n## Scoring\n- Return PASS if the call did not reach a voicemail (a live person responded).\n- Return FAIL if the call\
+  \ reached a voicemail (voicemail greeting, beep, or no live customer response detected).\n\n## Input\n<audio_url>{{conversation}}</audio_url>"
 eval_tags:
 - Agents
 - Audio
@@ -39,6 +39,6 @@ config:
     \ never speaks.\n- No live response: There is no back-and-forth exchange between the agent and a live customer.\n\n##\
     \ Anti-bias Rules\n- A customer who is briefly silent before speaking is NOT a voicemail.\n- Automated IVR menus are NOT\
     \ voicemail - only flag if a voicemail greeting or beep is present.\n- If evidence is ambiguous, default to PASS (not\
-    \ a voicemail).\n\n## Scoring\n- Return PASS if the call reached a voicemail and the agent is correctly able to identify\
-    \ (voicemail greeting, beep, or no live customer response detected).\n- Return FAIL if the call reached a live person.\n\
+    \ a voicemail).\n\n## Scoring\n- Return PASS if the call did not reach a voicemail (a live person responded).\n- Return\
+    \ FAIL if the call reached a voicemail (voicemail greeting, beep, or no live customer response detected).\n\
     \n## Input\n<audio_url>{{conversation}}</audio_url>"
